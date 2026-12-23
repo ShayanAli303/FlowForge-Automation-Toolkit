@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowForge - Business Automation Toolkit by Shainat Solutions</title>
+  <meta name="description" content="Real working business-automation tools that run free in your browser: invoice generator, WhatsApp order confirmation builder and lead list cleaner. By Shainat Solutions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="container topbar-inner">
+      <a href="#" class="wordmark" aria-label="FlowForge by Shainat Solutions">
+        <img class="wordmark-logo" src="assets/images/logo.png" alt="Shainat Solutions logo">
+        <span class="wordmark-text">Flow<span>Forge</span></span>
+      </a>
+      <span class="live-badge"><span class="live-dot" aria-hidden="true"></span> FREE BROWSER TOOLS</span>
+    </div>
+  </header>
+
+  <main class="no-print-main">
+    <figure class="photo-strip reveal">
+      <img src="assets/images/hero.jpg" alt="A small-business desk covered with invoices, receipts and a phone">
+      <figcaption>The daily paperwork these tools replace</figcaption>
+    </figure>
+
+    <section class="hero container reveal" aria-labelledby="hero-heading">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">FlowForge - by Shainat Solutions</p>
+          <h1 id="hero-heading">Real tools. <span class="accent-word">Real output.</span></h1>
+          <p class="hero-sub">
+            These are <strong>real working business-automation tools that run free in your browser</strong> - no sign-up,
+            no upload to a server, nothing leaves your device. Generate an invoice, build a WhatsApp order confirmation,
+            or clean a messy lead list in seconds. They are small samples of the automations Shainat Solutions builds for businesses every day.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-cta" href="https://shainat-solutions.netlify.app" target="_blank" rel="noopener noreferrer">Get automations built for your business →</a>
+            <a class="btn-ghost" href="#tools">Try the free tools ↓</a>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="assets/images/owner.jpg" alt="A small-business owner packing customer orders into boxes at a wooden desk with a laptop">
+          <figcaption>Packed by hand - invoiced by FlowForge</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <nav class="tool-tabs container" aria-label="Jump to a tool">
+      <a href="#tool-invoice"><span>01</span> Invoice Generator</a>
+      <a href="#tool-whatsapp"><span>02</span> WhatsApp Builder</a>
+      <a href="#tool-leads"><span>03</span> Lead List Cleaner</a>
+      <a href="#workflows"><span>+</span> Workflow Illustrations</a>
+    </nav>
+
+    <div id="tools" class="container tools-wrap">
+
+      <!-- ============ TOOL A: INVOICE GENERATOR ============ -->
+      <section class="tool-card reveal rv" id="tool-invoice" aria-labelledby="invoice-title">
+        <header class="tool-head">
+          <span class="tool-num" aria-hidden="true">01</span>
+          <div>
+            <h2 id="invoice-title">Invoice Generator</h2>
+            <p>Fill the details, see totals update live, then generate a clean invoice you can print or save as PDF.</p>
+          </div>
+          <span class="tool-tag">Works instantly</span>
+        </header>
+
+        <form id="invoice-form" class="form-grid" novalidate>
+          <label class="field">
+            <span>Your business name</span>
+            <input type="text" id="inv-business" value="Shainat Solutions" autocomplete="organization">
+          </label>
+          <label class="field">
+            <span>Client name</span>
+            <input type="text" id="inv-client" placeholder="e.g. Karachi Mart" autocomplete="name">
+          </label>
+          <label class="field">
+            <span>Invoice number</span>
+            <input type="text" id="inv-number" value="INV-2026-001">
+          </label>
+          <label class="field">
+            <span>Date</span>
+            <input type="date" id="inv-date">
+          </label>
+          <label class="field field-small">
+            <span>Tax %</span>
+            <input type="number" id="inv-tax" value="0" min="0" max="100" step="0.5" inputmode="decimal">
+          </label>
+        </form>
+
+        <div class="items-head">
+          <h3>Items</h3>
+          <button type="button" class="btn-small" id="inv-add-row">+ Add item</button>
+        </div>
+        <div id="inv-items" class="inv-items" aria-label="Invoice items"></div>
+
+        <div class="totals" aria-live="polite" aria-label="Invoice totals">
+          <div class="total-row"><span>Subtotal</span><strong id="inv-subtotal">Rs 0</strong></div>
+          <div class="total-row"><span>Tax</span><strong id="inv-tax-amount">Rs 0</strong></div>
+          <div class="total-row total-grand"><span>Grand total</span><strong id="inv-grand">Rs 0</strong></div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn-primary" id="inv-generate">Generate Invoice</button>
+          <button type="button" class="btn-secondary" id="inv-print" disabled>Print / Save PDF</button>
+          <span class="hint" id="inv-hint">Add at least one item with a rate to generate.</span>
+        </div>
+      </section>
+
+      <!-- Printable invoice: OUTSIDE .no-print-main flow, shown in preview + print -->
+      <section id="invoice-preview-wrap" class="invoice-preview-wrap" hidden aria-label="Invoice preview">
+        <div class="preview-bar no-print">
+          <strong>Invoice preview</strong>
+          <span>Use Print / Save PDF above to download it.</span>
+        </div>
+        <article id="invoice-document" class="invoice-document"></article>
+      </section>
+
+      <!-- ============ TOOL B: WHATSAPP BUILDER ============ -->
+      <section class="tool-card reveal rv" id="tool-whatsapp" aria-labelledby="wa-title">
+        <header class="tool-head">
+          <span class="tool-num" aria-hidden="true">02</span>
+          <div>
+            <h2 id="wa-title">WhatsApp Order Confirmation Builder</h2>
+            <p>Turn order details into a polished, ready-to-send WhatsApp confirmation - copy it or open it straight in WhatsApp.</p>
+          </div>
+          <span class="tool-tag">Copy + wa.me link</span>
+        </header>
+
+        <form id="wa-form" class="form-grid" novalidate>
+          <label class="field">
+            <span>Customer name</span>
+            <input type="text" id="wa-name" placeholder="e.g. Ayesha Khan">
+          </label>
+          <label class="field">
+            <span>Customer WhatsApp number</span>
+            <input type="tel" id="wa-number" placeholder="e.g. 0300 1234567" inputmode="tel">
+          </label>
+          <label class="field field-wide">
+            <span>Order items (one per line)</span>
+            <textarea id="wa-items" rows="4" placeholder="2x Wireless Earbuds&#10;1x Phone Case"></textarea>
+          </label>
+          <label class="field">
+            <span>Order total (Rs)</span>
+            <input type="text" id="wa-total" placeholder="e.g. 4,250" inputmode="decimal">
+          </label>
+          <label class="field">
+            <span>Delivery estimate</span>
+            <input type="text" id="wa-delivery" placeholder="e.g. 2-3 working days">
+          </label>
+          <label class="field">
+            <span>Your business name (optional)</span>
+            <input type="text" id="wa-business" placeholder="e.g. Karachi Mart">
+          </label>
+        </form>
+
+        <div class="action-row">
+          <button type="button" class="btn-primary" id="wa-generate">Build Message</button>
+          <span class="hint" id="wa-hint">The message updates as you type, too.</span>
+        </div>
+
+        <label class="field field-wide output-field">
+          <span>Ready-to-send message</span>
+          <textarea id="wa-output" rows="9" readonly aria-label="Generated WhatsApp message"></textarea>
+        </label>
+        <div class="action-row">
+          <button type="button" class="btn-secondary" id="wa-copy">Copy message</button>
+          <a class="btn-whatsapp" id="wa-open" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Open in WhatsApp</a>
+          <span class="hint" id="wa-feedback" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <!-- ============ TOOL C: LEAD CLEANER ============ -->
+      <section class="tool-card reveal rv" id="tool-leads" aria-labelledby="lead-title">
+        <header class="tool-head">
+          <span class="tool-num" aria-hidden="true">03</span>
+          <div>
+            <h2 id="lead-title">Lead List Cleaner</h2>
+            <p>Paste a messy CSV list and get a clean, de-duplicated list back. Phones are standardised to Pakistani format, names are title-cased, duplicates and invalid numbers are flagged.</p>
+          </div>
+          <span class="tool-tag">CSV in → CSV out</span>
+        </header>
+
+        <label class="field field-wide">
+          <span>Paste CSV (header row recommended: name, phone, email, city)</span>
+          <textarea id="lead-input" rows="7" placeholder="name,phone,email,city&#10;ahmed raza,0300-1234567,ahmed@example.com,karachi"></textarea>
+        </label>
+
+        <div class="action-row wrap">
+          <label class="btn-secondary file-btn">
+            Upload .csv file
+            <input type="file" id="lead-file" accept=".csv,text/csv,text/plain" hidden>
+          </label>
+          <button type="button" class="btn-secondary" id="lead-sample">Load sample data</button>
+          <button type="button" class="btn-primary" id="lead-clean">Clean My List</button>
+          <button type="button" class="btn-secondary" id="lead-export" disabled>Export cleaned CSV</button>
+          <span class="hint" id="lead-feedback" role="status" aria-live="polite"></span>
+        </div>
+
+        <div class="lead-stats" id="lead-stats" hidden aria-live="polite">
+          <div class="lead-stat"><strong id="stat-in">0</strong><span>Rows in</span></div>
+          <div class="lead-stat"><strong id="stat-dupes">0</strong><span>Duplicates removed</span></div>
+          <div class="lead-stat"><strong id="stat-invalid">0</strong><span>Invalid flagged</span></div>
+          <div class="lead-stat"><strong id="stat-out">0</strong><span>Clean rows out</span></div>
+        </div>
+
+        <div class="table-wrap" id="lead-table-wrap" hidden>
+          <table class="lead-table">
+            <thead><tr><th scope="col">Name</th><th scope="col">Phone (cleaned)</th><th scope="col">Email</th><th scope="col">City</th><th scope="col">Status</th></tr></thead>
+            <tbody id="lead-tbody"></tbody>
+          </table>
+          <p class="table-note">Export includes valid rows only. Rows highlighted in red have an invalid phone and are excluded from the export.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ SECONDARY: WORKFLOW ILLUSTRATION ============ -->
+    <section class="workflows container reveal rv" id="workflows" aria-labelledby="wf-heading">
+      <div class="section-head">
+        <h2 id="wf-heading">See how full automations run</h2>
+        <p>The tools above work on their own. A full automation connects them together so they run by themselves, 24/7. This panel is an <strong>illustration</strong> of three setups Shainat builds with tools like n8n, WhatsApp and Google Sheets - press Run to watch the steps.</p>
+      </div>
+
+      <div class="stats" aria-label="Illustration counters">
+        <div class="stat-card"><span class="stat-value" id="stat-runs">0</span><span class="stat-label">Workflow runs</span></div>
+        <div class="stat-card"><span class="stat-value" id="stat-tasks">0</span><span class="stat-label">Tasks automated</span></div>
+        <div class="stat-card"><span class="stat-value" id="stat-messages">0</span><span class="stat-label">Messages sent</span></div>
+        <div class="stat-card"><span class="stat-value" id="stat-hours">0</span><span class="stat-label">Hours saved</span></div>
+      </div>
+
+      <div class="grid">
+        <article class="card rv" data-workflow="order" aria-labelledby="wf-order-title">
+          <header class="card-head"><span class="card-icon" aria-hidden="true">🛒</span><div><h3 id="wf-order-title">New Order → Invoice → WhatsApp</h3><p class="trigger">When a customer places an order on your store</p></div></header>
+          <div class="progress" role="progressbar" aria-label="Order workflow progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress><div class="progress-fill" data-progress-fill></div></div>
+          <ol class="steps" data-steps>
+            <li class="step" data-step><span class="step-dot" aria-hidden="true"></span><span>New order received (Order #1042)</span></li>
+            <li class="step" data-step><span class="step-dot" aria-hidden="true"></span><span>Invoice INV-2026-1042 generated</span></li>
+            <li class="step" data-step><span class="step-dot" aria-hidden="true"></span><span>WhatsApp confirmation sent to customer</span></li>
+            <li class="step" data-step><span class="step-dot" aria-hidden="true"></span><span>Google Sheet 'Orders' updated</span></li>
+          </ol>
+          <button type="button" class="btn-run" data-run>▶ Run workflow</button>
+          <div class="log" data-log role="log" aria-live="polite"><p class="log-placeholder">Log will appear here when you run this workflow…</p></div>
+          <p class="success" data-success hidden></p>
+        </article>
+
+        <article class="card rv" data-workflow="lead" aria-labelledby="wf-lead-title">
+          <header class="card-head"><span class="card-icon" aria-hidden="true">🎯</span><div><h3 id="wf-lead-title">New Lead → CRM → Follow-Up</h3><p class="trigger">When someone fills your website or ad form</p></div></header>
+          <div class="progress" role="progressbar" aria-label="Lead workflow progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress><div class="progress-fill" data-progress-fill></div></div>
+          <ol class="steps" data-steps>
+            <li class="step" data-step><span class="step-dot" aria-hidden="true"></span><span>New lead captured (website form)</span></li>
+            <li class="step" data-step><span class="step-dot" aria-hidden="true"></span><span>CRM contact created</span></li>
+            <li class="step" data-step><span class="step-dot" aria-hidden="true"></span><span>Welcome WhatsApp message sent</span></li>
+            <li class="step" data-step><span class="step-dot" aria-hidden="true"></span><span>Follow-up scheduled (tomorrow, 10:00 AM)</span></li>
+          </ol>
+          <button type="button" class="btn-run" data-run>▶ Run workflow</button>
+          <div class="log" data-log role="log" aria-live="polite"><p class="log-placeholder">Log will appear here when you run this workflow…</p></div>
+          <p class="success" data-success hidden></p>
+        </article>
+
+        <article class="card rv" data-workflow="appointment" aria-labelledby="wf-appt-title">
+          <header class="card-head"><span class="card-icon" aria-hidden="true">📅</span><div><h3 id="wf-appt-title">Appointment → Reminders → Feedback</h3><p class="trigger">When a customer books an appointment</p></div></header>
+          <div class="progress" role="progressbar" aria-label="Appointment workflow progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress><div class="progress-fill" data-progress-fill></div></div>
+          <ol class="steps" data-steps>
+            <li class="step" data-step><span class="step-dot" aria-hidden="true"></span><span>Appointment booked (tomorrow, 3:00 PM)</span></li>
+            <li class="step" data-step><span class="step-dot" aria-hidden="true"></span><span>Reminder sent - 24 hours before</span></li>
+            <li class="step" data-step><span class="step-dot" aria-hidden="true"></span><span>Reminder sent - 1 hour before</span></li>
+            <li class="step" data-step><span class="step-dot" aria-hidden="true"></span><span>Feedback request sent after the visit</span></li>
+          </ol>
+          <button type="button" class="btn-run" data-run>▶ Run workflow</button>
+          <div class="log" data-log role="log" aria-live="polite"><p class="log-placeholder">Log will appear here when you run this workflow…</p></div>
+          <p class="success" data-success hidden></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="how container reveal rv" aria-labelledby="how-heading">
+      <h2 id="how-heading">How it works for your business</h2>
+      <div class="how-grid">
+        <div class="how-item rv"><span class="how-num" aria-hidden="true">1</span><h3>We map your repetitive tasks</h3><p>Orders, follow-ups, reminders, data entry - we find the busywork eating your day.</p></div>
+        <div class="how-item rv"><span class="how-num" aria-hidden="true">2</span><h3>We connect your tools</h3><p>WhatsApp, Sheets, CRM, store - your existing tools, linked into one smooth flow.</p></div>
+        <div class="how-item rv"><span class="how-num" aria-hidden="true">3</span><h3>It runs 24/7</h3><p>It runs 24/7 while you focus on customers - no missed leads, no forgotten follow-ups.</p></div>
+      </div>
+      <a class="btn-cta" href="https://shainat-solutions.netlify.app" target="_blank" rel="noopener noreferrer">Get automations built for your business →</a>
+      <p class="cta-note">Chat with Shainat Solutions on WhatsApp - tell us one task you repeat every day.</p>
+    </section>
+  </main>
+
+  <footer class="footer no-print">
+    <div class="container">
+      <p>Demo built by Shainat Solutions · Instagram @shainat_solutions</p>
+      <p class="footer-note">FlowForge tools run 100% in your browser. The workflow panel below the tools is an illustration; sample names and numbers there are illustrative.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
